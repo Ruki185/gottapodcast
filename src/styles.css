@@ -5,3 +5,25 @@
 * {
   font-family: Roboto, sans-serif;
 }
+.chapter-list {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.chapter-list .mdc-evolution-chip-set__chips {
+  flex-direction: column !important;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.episode-dialog .mat-mdc-dialog-surface {
+  border: 1px solid rgb(255 255 255 / 20%);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 60%);
+}
+
+.cdk-overlay-backdrop.episode-dialog-backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}

@@ -1,31 +1,67 @@
 @if (data()) {
   <div class="row g-3" [class.m-3]="mode() === episodeModeEnum.Dialog">
     <div
-      class="d-flex justify-content-center col-12"
-      [class.col-md-6]="mode() === episodeModeEnum.Inline"
+      class="d-flex col-12"
+      [class.justify-content-end]="mode() === episodeModeEnum.Inline"
+      [class.justify-content-center]="mode() === episodeModeEnum.Dialog"
+      [class.col-md-4]="mode() === episodeModeEnum.Inline"
       [class.order-md-second]="mode() === episodeModeEnum.Inline"
     >
-      <!--<img
+      <img
         [class.img-size-md]="mode() === episodeModeEnum.Inline"
         [class.w-50]="mode() === episodeModeEnum.Dialog"
         [src]="imageUrl()"
         alt="Podcast-Cover"
-      />-->
+      />
     </div>
 
     <div
       class="col-12"
-      [class.col-md-6]="mode() === episodeModeEnum.Inline"
+      [class.col-md-8]="mode() === episodeModeEnum.Inline"
       [class.order-md-first]="mode() === episodeModeEnum.Inline"
     >
       <div>
         <h5>{{ data().title }}</h5>
-      </div>
-
-      <div>
         {{ summary() }}
+        <!--<mat-chip-set>
+        @for (chapter of chapters(); track chapter.timeInSeconds) {
+          <mat-chip (click)="jumpToTimestamp(chapter.timeInSeconds)" class="chapter-item">
+            {{ chapter.timestamp }} {{ chapter.title }}
+          </mat-chip>
+        }
+      </mat-chip-set>-->
       </div>
+      <mat-divider class="my-3"></mat-divider>
+      <!--<button matButton="elevated" [matMenuTriggerFor]="timestampMenu">
+        <mat-icon>menu</mat-icon><span>Sprungpunkte</span>
+      </button>
+      <mat-menu #timestampMenu="matMenu">
+        @for (chapter of chapters(); track chapter.timeInSeconds) {
+          <button mat-menu-item (click)="jumpToTimestamp(chapter.timeInSeconds)">
+            {{ chapter.timestamp }} {{ chapter.title }}
+          </button>
+        }
+      </mat-menu>-->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Kapitel</mat-panel-title>
+          <mat-panel-description
+            >Springe direkt zu einem bestimmten Podcast-Kapitel!</mat-panel-description
+          >
+        </mat-expansion-panel-header>
+        <mat-chip-set class="chapter-list">
+          @for (chapter of chapters(); track chapter.timeInSeconds) {
+            <mat-chip (click)="jumpToTimestamp(chapter.timeInSeconds)">
+              {{ chapter.timestamp }} {{ chapter.title }}
+            </mat-chip>
+          }
+        </mat-chip-set>
+      </mat-expansion-panel>
     </div>
-    <gottapodcast-player [item]="data()"></gottapodcast-player>
+    <div class="w-100 my-2">
+      <audio #player controls class="w-100">
+        <source src="{{ audio() }}" type="audio/mp3" />
+      </audio>
+    </div>
   </div>
 }
