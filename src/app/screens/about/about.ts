@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { LoadingService } from '@services/loading';
+import { RssService } from '@services/rss';
 
 @Component({
   imports: [],
@@ -9,6 +10,9 @@ import { LoadingService } from '@services/loading';
 })
 export class AboutComponent {
   private readonly loadingService = inject(LoadingService);
+  private readonly rssService = inject(RssService);
 
   protected readonly isLoading = this.loadingService.isLoading;
+  protected readonly averageDuration = this.rssService.averageDuration;
+  protected readonly generalData = this.rssService.generalData;
 }

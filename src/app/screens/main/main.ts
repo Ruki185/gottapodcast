@@ -51,7 +51,7 @@ export class MainComponent {
   }
 
   public getNumberOfEpisodes(year: number) {
-    return this.rssService.generalData.filter((x) => x.year === year).length;
+    return this.rssService.episodeData.filter((x) => x.year === year).length;
   }
 
   protected getYear(date: string): number {

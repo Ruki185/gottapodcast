@@ -1,0 +1,7 @@
+.img-size-md {
+  max-width: 15rem;
+}
+
+img {
+  object-fit: contain;
+}

@@ -33,7 +33,7 @@ export class ArticleGeneratorComponent {
   private readonly textService = inject(TextService);
 
   private readonly defaultEpisodeNumber = (() => {
-    const latest = this.rssService.generalData[0]?.episodeNr;
+    const latest = this.rssService.episodeData[0]?.episodeNr;
     const number = Number(latest);
     return latest == null || !Number.isFinite(number) ? null : number + 1;
   })();
