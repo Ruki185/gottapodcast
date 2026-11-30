@@ -1,26 +1,65 @@
-<div class="container">
-  <mat-label for="input"><strong>1. Liste hier einfügen:</strong></mat-label>
-  <textarea
-    matInput
-    id="input"
-    rows="10"
-    class="w-100"
-    [ngModel]="inputText()"
-    (ngModelChange)="inputText.set($event)"
-  >
-  </textarea>
+<div class="container mt-4">
+  <div class="row g-4 align-items-stretch">
+    <!-- TEXT INPUT -->
+    <div class="col-12 col-lg-6">
+      <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
+        <div
+          class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-body-tertiary"
+        >
+          <span class="fw-medium text-body-secondary small">Text hier einfügen</span>
 
-  <mat-label for="output"><strong>2. Fertiges HTML:</strong></mat-label>
-  <button matButton="elevated" (click)="copyToClipboard()">
-    {{ copied() ? '✅ Kopiert!' : '📋 In Zwischenablage kopieren' }}
-  </button>
+          <button mat-flat-button [disabled]="!inputText()" (click)="inputText.set('')">
+            <mat-icon>delete_outline</mat-icon>
+            <span>Löschen</span>
+          </button>
+        </div>
+        <mat-card-content class="p-0 flex-grow-1 d-flex flex-column">
+          <textarea
+            class="form-control border-0 shadow-none rounded-0 p-3 flex-grow-1 custom-editor-height"
+            placeholder="Text oder Liste eingeben..."
+            [ngModel]="inputText()"
+            (ngModelChange)="inputText.set($event)"
+          >
+          </textarea>
+        </mat-card-content>
+      </mat-card>
+    </div>
 
-  <textarea
-    id="output"
-    rows="10"
-    style="width: 100%; font-family: monospace; background-color: #f4f4f4"
-    readonly
-    [value]="outputText()"
-  >
-  </textarea>
+    <!-- CODE OUTPUT -->
+    <div class="col-12 col-lg-6">
+      <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
+        <div
+          class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-dark text-light"
+        >
+          <span class="fw-medium text-light-emphasis small">Fertiges HTML</span>
+
+          <button
+            mat-flat-button
+            [color]="copied() ? 'accent' : 'primary'"
+            [disabled]="!outputText()"
+            [cdkCopyToClipboard]="outputText()"
+            (cdkCopyToClipboardCopied)="onCopied($event)"
+          >
+            <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+            {{ copied() ? 'Kopiert!' : 'Kopieren' }}
+          </button>
+        </div>
+
+        <mat-card-content
+          class="p-0 flex-grow-1 overflow-auto custom-editor-height"
+          style="background-color: #282c34"
+        >
+          @if (outputText()) {
+            <pre
+              class="m-0"
+            ><code [highlight]="outputText()" language="html" class="p-3 font-monospace small"></code></pre>
+          } @else {
+            <div class="p-3 text-secondary fst-italic small">
+              HTML-Output erscheint nach Eingabe...
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
 </div>
