@@ -1,24 +1,14 @@
 import { Component, computed, ElementRef, inject, input, ViewChild } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatIcon } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { MatMenuModule } from '@angular/material/menu';
 import { EpisodeService } from '@services/episode';
 import { EpisodeModeEnum } from '@utils/enums';
 
-import { MatExpansionModule } from '@angular/material/expansion';
-
 @Component({
   selector: 'gottapodcast-episode',
-  imports: [
-    MatChipsModule,
-    MatDividerModule,
-    MatExpansionModule,
-    MatIcon,
-    MatListModule,
-    MatMenuModule,
-  ],
+  imports: [MatChipsModule, MatDividerModule, MatExpansionModule, MatMenuModule],
   templateUrl: './episode.html',
   styleUrls: ['./episode.css'],
 })

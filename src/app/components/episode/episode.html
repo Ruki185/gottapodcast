@@ -23,25 +23,8 @@
       <div>
         <h5>{{ data().title }}</h5>
         {{ summary() }}
-        <!--<mat-chip-set>
-        @for (chapter of chapters(); track chapter.timeInSeconds) {
-          <mat-chip (click)="jumpToTimestamp(chapter.timeInSeconds)" class="chapter-item">
-            {{ chapter.timestamp }} {{ chapter.title }}
-          </mat-chip>
-        }
-      </mat-chip-set>-->
       </div>
       <mat-divider class="my-3"></mat-divider>
-      <!--<button matButton="elevated" [matMenuTriggerFor]="timestampMenu">
-        <mat-icon>menu</mat-icon><span>Sprungpunkte</span>
-      </button>
-      <mat-menu #timestampMenu="matMenu">
-        @for (chapter of chapters(); track chapter.timeInSeconds) {
-          <button mat-menu-item (click)="jumpToTimestamp(chapter.timeInSeconds)">
-            {{ chapter.timestamp }} {{ chapter.title }}
-          </button>
-        }
-      </mat-menu>-->
       <mat-expansion-panel>
         <mat-expansion-panel-header>
           <mat-panel-title>Kapitel</mat-panel-title>
