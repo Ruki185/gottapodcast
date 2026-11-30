@@ -1,2 +1,10 @@
-<gottapodcast-header></gottapodcast-header
-><gottapodcast-link-converter></gottapodcast-link-converter>
+@if (!isLoading()) {
+  <mat-tab-group>
+    <mat-tab label="Link Converter">
+      <gottapodcast-link-converter></gottapodcast-link-converter>
+    </mat-tab>
+    <mat-tab label="Article Generator"
+      ><gottapodcast-article-generator></gottapodcast-article-generator
+    ></mat-tab>
+  </mat-tab-group>
+}

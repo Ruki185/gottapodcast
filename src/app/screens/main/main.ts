@@ -5,33 +5,25 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTooltip } from '@angular/material/tooltip';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { EpisodeComponent } from '@components/episode/episode';
-import { HeaderComponent } from '@components/header/header';
+import { LoadingService } from '@services/loading';
 import { RssService } from '@services/rss';
 import { EpisodeModeEnum } from '@utils/enums';
 
 @Component({
-  imports: [EpisodeComponent, HeaderComponent, MatTooltip, MatButtonModule, SlicePipe],
+  imports: [EpisodeComponent, MatTooltip, MatButtonModule, SlicePipe],
   selector: 'gottapodcast-main',
   styleUrl: './main.css',
   templateUrl: './main.html',
 })
 export class MainComponent {
   private readonly dialog = inject(MatDialog);
+  private readonly loadingService = inject(LoadingService);
   private readonly rssService = inject(RssService);
   private readonly sanitizer = inject(DomSanitizer);
 
   protected readonly feed = this.rssService.feedItems;
+  protected readonly isLoading = this.loadingService.isLoading;
   protected readonly episodeModeEnum = EpisodeModeEnum;
-
-  ngOnInit() {
-    if (this.rssService.feedItems().length === 0) {
-      this.rssService.fetchFeed();
-    }
-  }
-
-  ngOnDestroy() {
-    this.rssService.generalData = [];
-  }
 
   public sanitizeHtml(html: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(html);
@@ -40,6 +32,13 @@ export class MainComponent {
   public getChapters(descr: string): string {
     // TODO this needs to be in overlay-episode
     return '';
+  }
+
+  public refreshFeed(): void {
+    this.loadingService.showLoadingSpinner();
+    this.rssService.fetchFeed().then(() => {
+      this.loadingService.hideLoadingSpinner();
+    });
   }
 
   public openEpisode(item: any): void {

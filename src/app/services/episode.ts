@@ -1,8 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class EpisodeService {
   public getSummary(description: string) {
     return description?.toString().replace('<p>', '').replace('</p>', '').split('<br>')[0];

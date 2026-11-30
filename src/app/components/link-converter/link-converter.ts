@@ -1,14 +1,13 @@
 import { CdkCopyToClipboard } from '@angular/cdk/clipboard';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { TextService } from '@services/text';
 import { Highlight } from 'ngx-highlightjs';
-
-const LIST_ITEM_LINK_REGEX = /^(\s*-\s*)(.+?):\s*(https?:\/\/\S+)\s*$/;
 
 @Component({
   selector: 'gottapodcast-link-converter',
@@ -23,35 +22,17 @@ const LIST_ITEM_LINK_REGEX = /^(\s*-\s*)(.+?):\s*(https?:\/\/\S+)\s*$/;
     MatFormFieldModule,
   ],
   templateUrl: './link-converter.html',
-  styleUrl: './link-converter.css', // optional
+  styleUrl: './link-converter.css',
 })
 export class LinkConverterComponent {
+  private readonly textService = inject(TextService);
+
   protected readonly inputText = signal('');
-  protected readonly copied = signal(false);
+  protected readonly copied = this.textService.copied;
 
-  protected readonly outputText = computed(() => {
-    const raw = this.inputText();
-    if (!raw.trim()) return '';
-
-    return raw
-      .split(/\r?\n/)
-      .map((line) => this.convertLine(line))
-      .join('\n');
-  });
+  protected readonly outputText = computed(() => this.textService.formatLinkList(this.inputText()));
 
   public onCopied(success: boolean): void {
-    if (!success) return;
-
-    this.copied.set(true);
-    setTimeout(() => this.copied.set(false), 2000);
-  }
-
-  private convertLine(line: string): string {
-    const match = line.match(LIST_ITEM_LINK_REGEX);
-    if (!match) return line;
-
-    // Destructuring statt match[1], match[2], match[3]
-    const [, prefix, rawLinkText, rawUrl] = match;
-    return `${prefix}<a target="_blank" rel="noopener noreferrer" href="${rawUrl.trim()}">${rawLinkText.trim()}</a>`;
+    this.textService.onCopied(success);
   }
 }
