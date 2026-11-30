@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { RSSService } from './rss.service';
+import { EpisodeService } from './episode';
 
-describe('RssServiceService', () => {
-  let service: RSSService;
+describe('EpisodeService', () => {
+  let service: EpisodeService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(RSSService);
+    service = TestBed.inject(EpisodeService);
   });
 
   it('should be created', () => {

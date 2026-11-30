@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EpisodeComponent } from './episode.component';
+import { EpisodeComponent } from './episode';
 
 describe('EpisodeComponent', () => {
   let component: EpisodeComponent;
