@@ -1,6 +1,6 @@
-import { EpisodeService } from '@services/episode';
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { EpisodeService } from '@services/episode';
 import { PlayerComponent } from '../player/player';
 
 @Component({

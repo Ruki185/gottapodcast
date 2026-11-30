@@ -1,8 +1,8 @@
-import { inject, Injectable, signal } from '@angular/core';
-import * as xml2js from 'xml2js';
-import { HttpClient } from '@angular/common/http';
 import { formatDate } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
 import { singleEpisode } from '@utils/interfaces';
+import * as xml2js from 'xml2js';
 
 @Injectable({
   providedIn: 'root',
