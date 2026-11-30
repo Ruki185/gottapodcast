@@ -1,26 +1,28 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterLink } from '@angular/router';
+import { LoadingService } from '@services/loading';
+import { RssService } from '@services/rss';
 import { RoutingPathEnum } from '@utils/enums';
 
 @Component({
   selector: 'gottapodcast-header',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, MatIconModule, MatToolbarModule, RouterLink],
   templateUrl: './header.html',
   styleUrls: ['./header.css'],
 })
 export class HeaderComponent {
-  private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  private readonly loadingService = inject(LoadingService);
+  private readonly rssService = inject(RssService);
 
   protected readonly routingPathEnum = RoutingPathEnum;
-  protected readonly currentRoute = computed(() => this.route.snapshot.url[0]?.path);
 
-  public navigateToTools() {
-    this.router.navigate([RoutingPathEnum.Tools]);
-  }
-
-  public navigateToMain() {
-    this.router.navigate([RoutingPathEnum.Main]);
+  public refreshFeed(): void {
+    this.loadingService.showLoadingSpinner();
+    this.rssService.fetchFeed().then(() => {
+      this.loadingService.hideLoadingSpinner();
+    });
   }
 }

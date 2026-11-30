@@ -1,0 +1,128 @@
+<div class="container mt-4">
+  <div class="row g-4">
+    <!-- INPUTS -->
+    <div class="col-12 col-lg-6">
+      <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
+        <div
+          class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-body-tertiary"
+        >
+          <span class="fw-medium text-body-secondary small">Episodendaten eingeben</span>
+
+          <button mat-stroked-button type="button" (click)="resetForm()">
+            <mat-icon>restart_alt</mat-icon>
+            Zurücksetzen
+          </button>
+        </div>
+        <mat-card-content
+          class="py-4 flex-grow-1 d-flex flex-column"
+          style="background-color: #282c34"
+        >
+          <div class="row g-3">
+            <div class="col-12 col-sm-4">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Folgen-Nr.</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  [ngModel]="episodeNumber() ? episodeNumber() + 1 : null"
+                  (ngModelChange)="episodeNumber.set($event)"
+                />
+              </mat-form-field>
+            </div>
+
+            <div class="col-12 col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Hosts</mat-label>
+                <input
+                  matInput
+                  type="text"
+                  [ngModel]="hosts()"
+                  (ngModelChange)="hosts.set($event)"
+                  placeholder="Default: DEV und Ruki"
+                />
+              </mat-form-field>
+            </div>
+          </div>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>YouTube-Link</mat-label>
+            <input
+              matInput
+              type="url"
+              [ngModel]="youtubeLink()"
+              (ngModelChange)="youtubeLink.set($event)"
+              placeholder="https://youtube.com..."
+            />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Beschreibung / Einleitungstext</mat-label>
+            <textarea
+              matInput
+              rows="4"
+              [ngModel]="description()"
+              (ngModelChange)="description.set($event)"
+            ></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Zeitstempel</mat-label>
+            <textarea
+              matInput
+              rows="5"
+              [ngModel]="rawChapters()"
+              (ngModelChange)="rawChapters.set($event)"
+            ></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100 mt-2">
+            <mat-label>Weblinks zum Nachlesen</mat-label>
+            <textarea
+              matInput
+              rows="5"
+              [ngModel]="linkList()"
+              (ngModelChange)="linkList.set($event)"
+            ></textarea>
+          </mat-form-field>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
+        <div
+          class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-dark text-light"
+        >
+          <span class="fw-medium text-light-emphasis small">Fertiges HTML</span>
+
+          <button
+            mat-flat-button
+            [color]="copied() ? 'accent' : 'primary'"
+            [disabled]="!outputText()"
+            aria-label="Kopieren"
+            [cdkCopyToClipboard]="outputText()"
+            (cdkCopyToClipboardCopied)="onCopied($event)"
+          >
+            <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+            {{ copied() ? 'Kopiert!' : 'Kopieren' }}
+          </button>
+        </div>
+
+        <mat-card-content
+          class="d-flex p-0 flex-grow-1 flex-column overflow-auto"
+          style="background-color: #282c34"
+        >
+          @if (outputText()) {
+            <pre
+              class="d-flex my-1 mx-0 flex-grow-1"
+            ><code [highlight]="outputText()" language="html" class="p-3 font-monospace small"></code></pre>
+          } @else {
+            <div class="p-3 text-secondary fst-italic small">
+              HTML-Output erscheint nach Eingabe...
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

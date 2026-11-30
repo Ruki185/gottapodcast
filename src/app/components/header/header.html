@@ -1,11 +1,14 @@
-<button matButton="elevated" class="m-2" aria-label="SpinDash">SpinDash</button>
-@if (currentRoute() !== routingPathEnum.Tools) {
-  <button matButton="elevated" class="m-2" (click)="navigateToTools()" aria-label="Tools">
-    Tools
+<mat-toolbar>
+  <span>Gotta Pod Cast!</span>
+
+  <span class="menu-spacer"></span>
+
+  <a mat-button routerLink="{{ routingPathEnum.Main }}">Home</a>
+  <a mat-button routerLink="{{ routingPathEnum.Tools }}">Tools</a>
+  <a mat-button routerLink="">SpinDash</a>
+  <a mat-button routerLink="{{ routingPathEnum.About }}">About</a>
+
+  <button matMiniFab class="ml-3" type="button" aria-label="Aktualisieren" (click)="refreshFeed()">
+    <mat-icon>refresh</mat-icon>
   </button>
-}
-@if (currentRoute() && currentRoute() !== routingPathEnum.Main) {
-  <button matButton="elevated" class="m-2" (click)="navigateToMain()" aria-label="Startseite">
-    Startseite
-  </button>
-}
+</mat-toolbar>
