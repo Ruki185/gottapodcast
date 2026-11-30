@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Component, computed, inject, input } from '@angular/core';
+import { PlayerComponent } from '@components/player/player';
 import { EpisodeService } from '@services/episode';
-import { PlayerComponent } from '../player/player';
+import { EpisodeModeEnum } from '@utils/enums';
 
 @Component({
   selector: 'gottapodcast-episode',
@@ -10,24 +10,18 @@ import { PlayerComponent } from '../player/player';
   styleUrls: ['./episode.css'],
 })
 export class EpisodeComponent {
-  protected data = inject(MAT_DIALOG_DATA);
-  private episodeService = inject(EpisodeService);
+  public readonly data = input<any>();
+  public readonly mode = input<EpisodeModeEnum>(EpisodeModeEnum.Dialog);
 
-  ngOnInit() {}
+  private readonly episodeService = inject(EpisodeService);
 
-  get title(): string {
-    return this.data.item?.title;
-  }
+  protected readonly summary = computed(() =>
+    this.episodeService.getSummary(this.data().description?.['0']),
+  );
+  protected readonly imageUrl = computed(() => {
+    const image = this.data()?.['itunes:image']?.[0];
+    return image?.href ?? image?.$?.href ?? null;
+  });
 
-  get imageUrl(): string {
-    return this.data.item?.imageUrl;
-  }
-
-  get summary(): string {
-    return this.episodeService.getSummary(this.data.item?.description['0']);
-  }
-
-  get chapters(): string {
-    return this.episodeService.getChapters(this.data.item?.description['0']);
-  }
+  protected readonly episodeModeEnum = EpisodeModeEnum;
 }

@@ -5,9 +5,9 @@
   <!-- CURRENT EPISODE -->
   <div class="m-2">
     <h2>Aktuelle Episode</h2>
-    <!--<overlay-episode [item]="feed[0]"></overlay-episode>-->
+    <gottapodcast-episode [data]="feed()[0]" [mode]="episodeModeEnum.Inline"></gottapodcast-episode>
     <hr />
-    <div class="m-2"><h2>Weitere Episoden</h2></div>
+    <h2>Weitere Episoden</h2>
   </div>
 
   <!-- PREVIOUS EPISODES -->
@@ -19,6 +19,7 @@
           class="m-2"
           matButton="elevated"
           matTooltip="{{ getTitle(item) }}"
+          aria-label="Episode {{ item['itunes:episode'] }}"
           [matTooltipPosition]="'above'"
           (click)="openEpisode(item)"
         >
@@ -26,5 +27,6 @@
         </button>
       }
     }
+    <hr />
   }
 </div>

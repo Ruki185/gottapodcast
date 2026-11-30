@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class EpisodeService {
   public getSummary(description: string) {
-    return description?.toString().split('<br>')[0];
+    return description?.toString().replace('<p>', '').replace('</p>', '').split('<br>')[0];
   }
 
   public getChapters(description: string): string {
