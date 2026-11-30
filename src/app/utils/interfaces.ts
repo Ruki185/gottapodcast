@@ -7,6 +7,7 @@ export interface singleEpisode {
   imageUrl: string;
   url: string;
   author: string;
+  duration: string;
 }
 
 export interface Chapter {

@@ -1,3 +1,16 @@
 @if (!isLoading()) {
-  <p>about works!</p>
+  <div class="row g-3 w-75 mx-auto my-4 pb-4">
+    <div class="col-12 col-md-8">
+      <h2>{{ generalData().title }}</h2>
+      <h5>Über uns</h5>
+      <div class="mb-3">{{ generalData().description }}</div>
+      <div><strong>Autor: </strong>{{ generalData().author }}</div>
+      <div><strong>Kontakt: </strong>{{ generalData().email }}</div>
+      <div><strong>Durchschnittliche Folgenlänge: </strong>{{ averageDuration() }}</div>
+    </div>
+
+    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+      <img class="img-size-md" [src]="generalData().image" alt="Podcast-Cover" />
+    </div>
+  </div>
 }
