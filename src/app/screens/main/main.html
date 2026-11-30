@@ -1,0 +1,30 @@
+<div class="w-100">
+  <gottapodcast-header></gottapodcast-header>
+</div>
+<div class="justify-content-center w-75 m-4">
+  <!-- CURRENT EPISODE -->
+  <div class="m-2">
+    <h2>Aktuelle Episode</h2>
+    <!--<overlay-episode [item]="feed[0]"></overlay-episode>-->
+    <hr />
+    <div class="m-2"><h2>Weitere Episoden</h2></div>
+  </div>
+
+  <!-- PREVIOUS EPISODES -->
+  @for (year of years; track year) {
+    <h5 class="m-2">Episoden aus {{ year }} ({{ getNumberOfEpisodes(year) }})</h5>
+    @for (item of feed() | slice: 1; track item) {
+      @if (year === getYear(item.pubDate)) {
+        <button
+          class="m-2"
+          matButton="elevated"
+          matTooltip="{{ getTitle(item) }}"
+          [matTooltipPosition]="'above'"
+          (click)="openEpisode(item)"
+        >
+          Akt {{ item['itunes:episode'] }}
+        </button>
+      }
+    }
+  }
+</div>

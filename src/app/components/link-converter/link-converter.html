@@ -1,0 +1,26 @@
+<div class="container">
+  <mat-label for="input"><strong>1. Liste hier einfügen:</strong></mat-label>
+  <textarea
+    matInput
+    id="input"
+    rows="10"
+    class="w-100"
+    [ngModel]="inputText()"
+    (ngModelChange)="inputText.set($event)"
+  >
+  </textarea>
+
+  <mat-label for="output"><strong>2. Fertiges HTML:</strong></mat-label>
+  <button matButton="elevated" (click)="copyToClipboard()">
+    {{ copied() ? '✅ Kopiert!' : '📋 In Zwischenablage kopieren' }}
+  </button>
+
+  <textarea
+    id="output"
+    rows="10"
+    style="width: 100%; font-family: monospace; background-color: #f4f4f4"
+    readonly
+    [value]="outputText()"
+  >
+  </textarea>
+</div>
