@@ -1,6 +1,6 @@
 import { formatDate } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { singleEpisode } from '@utils/interfaces';
 import * as xml2js from 'xml2js';
 
@@ -9,8 +9,20 @@ export class RssService {
   private readonly http = inject(HttpClient);
 
   public feedItems = signal<any[]>([]);
-  private feedUrl: string = 'assets/gottapodcast.xml';
   public generalData: singleEpisode[] = [];
+  public readonly years = computed(() => {
+    let years: number[] = [];
+    this.feedItems()
+      .map((x) => x.pubDate)
+      .forEach((x) => {
+        x = formatDate(new Date(x), 'yyyy', 'en');
+        if (!years.includes(Number(x))) {
+          years.push(Number(x));
+        }
+      });
+    return years.sort((a, b) => b - a);
+  });
+  private feedUrl: string = 'assets/gottapodcast.xml';
 
   public fetchFeed(): Promise<void> {
     this.generalData = [];
@@ -39,18 +51,5 @@ export class RssService {
         });
       });
     });
-  }
-
-  get years(): number[] {
-    let years: number[] = [];
-    this.feedItems()
-      .map((x) => x.pubDate)
-      .forEach((x) => {
-        x = formatDate(new Date(x), 'yyyy', 'en');
-        if (!years.includes(Number(x))) {
-          years.push(Number(x));
-        }
-      });
-    return years.sort((a, b) => b - a);
   }
 }

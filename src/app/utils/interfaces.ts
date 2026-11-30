@@ -8,3 +8,9 @@ export interface singleEpisode {
   url: string;
   author: string;
 }
+
+export interface Chapter {
+  timeInSeconds: number;
+  timestamp: string;
+  title: string;
+}

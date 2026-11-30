@@ -1,5 +1,5 @@
 @if (!isLoading()) {
-  <div class="justify-content-center w-75 m-4">
+  <div class="justify-content-center w-75 mx-auto my-4 pb-4">
     <!-- CURRENT EPISODE -->
     <div class="m-2">
       <h2>Aktuelle Episode</h2>
@@ -12,23 +12,33 @@
     </div>
 
     <!-- PREVIOUS EPISODES -->
-    @for (year of years; track year) {
-      <h5 class="m-2">Episoden aus {{ year }} ({{ getNumberOfEpisodes(year) }})</h5>
-      @for (item of feed() | slice: 1; track item) {
-        @if (year === getYear(item.pubDate)) {
-          <button
-            class="m-2"
-            matButton="elevated"
-            matTooltip="{{ getTitle(item) }}"
-            aria-label="Episode {{ item['itunes:episode'] }}"
-            [matTooltipPosition]="'above'"
-            (click)="openEpisode(item)"
-          >
-            Akt {{ item['itunes:episode'] }}
-          </button>
+    <mat-accordion>
+      @for (year of years(); track year; let last = $last) {
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title
+              >Episoden aus {{ year }} ({{ getNumberOfEpisodes(year) }})</mat-panel-title
+            >
+          </mat-expansion-panel-header>
+          @for (item of feed() | slice: 1; track item) {
+            @if (year === getYear(item.pubDate)) {
+              <button
+                class="m-2"
+                matButton="elevated"
+                matTooltip="{{ getTitle(item) }}"
+                aria-label="Episode {{ item['itunes:episode'] }}"
+                [matTooltipPosition]="'above'"
+                (click)="openEpisode(item)"
+              >
+                Akt {{ item['itunes:episode'] }}
+              </button>
+            }
+          }
+        </mat-expansion-panel>
+        @if (!last) {
+          <mat-divider class="my-3"></mat-divider>
         }
       }
-      <hr />
-    }
+    </mat-accordion>
   </div>
 }

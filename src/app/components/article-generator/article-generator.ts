@@ -32,9 +32,13 @@ export class ArticleGeneratorComponent {
   private readonly rssService = inject(RssService);
   private readonly textService = inject(TextService);
 
-  protected readonly episodeNumber = signal<number>(
-    this.rssService.generalData[0]?.episodeNr ?? null,
-  );
+  private readonly defaultEpisodeNumber = (() => {
+    const latest = this.rssService.generalData[0]?.episodeNr;
+    const number = Number(latest);
+    return latest == null || !Number.isFinite(number) ? null : number + 1;
+  })();
+
+  protected readonly episodeNumber = signal<number | null>(this.defaultEpisodeNumber);
   protected readonly hosts = signal<string>('');
   protected readonly youtubeLink = signal<string>('');
   protected readonly description = signal<string>('');

@@ -24,7 +24,7 @@
                 <input
                   matInput
                   type="number"
-                  [ngModel]="episodeNumber() ? episodeNumber() + 1 : null"
+                  [ngModel]="episodeNumber()"
                   (ngModelChange)="episodeNumber.set($event)"
                 />
               </mat-form-field>
