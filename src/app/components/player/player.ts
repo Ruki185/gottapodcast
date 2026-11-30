@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'gottapodcast-player',
@@ -6,14 +6,10 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./player.css'],
 })
 export class PlayerComponent {
-  @Input() item: any;
-  public audio: string;
+  public readonly item = input<any>();
 
-  constructor() {
-    this.audio = this.item?.url;
-  }
-
-  log(item: any) {
-    console.log(item);
-  }
+  protected readonly audio = computed(() => {
+    const enclosure = this.item()?.enclosure?.[0];
+    return enclosure?.$?.url ?? null;
+  });
 }

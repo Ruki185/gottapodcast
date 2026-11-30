@@ -8,7 +8,12 @@
         >
           <span class="fw-medium text-body-secondary small">Text hier einfügen</span>
 
-          <button mat-flat-button [disabled]="!inputText()" (click)="inputText.set('')">
+          <button
+            mat-flat-button
+            [disabled]="!inputText()"
+            aria-label="Löschen"
+            (click)="inputText.set('')"
+          >
             <mat-icon>delete_outline</mat-icon>
             <span>Löschen</span>
           </button>
@@ -37,6 +42,7 @@
             mat-flat-button
             [color]="copied() ? 'accent' : 'primary'"
             [disabled]="!outputText()"
+            aria-label="Kopieren"
             [cdkCopyToClipboard]="outputText()"
             (cdkCopyToClipboardCopied)="onCopied($event)"
           >

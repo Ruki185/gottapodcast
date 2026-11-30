@@ -16,10 +16,6 @@ export class HeaderComponent {
   protected readonly routingPathEnum = RoutingPathEnum;
   protected readonly currentRoute = computed(() => this.route.snapshot.url[0]?.path);
 
-  ngOnInit() {
-    console.log(this.currentRoute());
-  }
-
   public navigateToTools() {
     this.router.navigate([RoutingPathEnum.Tools]);
   }

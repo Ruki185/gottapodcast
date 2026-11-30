@@ -1,7 +1,11 @@
-<button matButton="elevated" class="m-2">Zu SpinDash</button>
+<button matButton="elevated" class="m-2" aria-label="SpinDash">SpinDash</button>
 @if (currentRoute() !== routingPathEnum.Tools) {
-  <button matButton="elevated" class="m-2" (click)="navigateToTools()">Zu Tools</button>
+  <button matButton="elevated" class="m-2" (click)="navigateToTools()" aria-label="Tools">
+    Tools
+  </button>
 }
 @if (currentRoute() && currentRoute() !== routingPathEnum.Main) {
-  <button matButton="elevated" class="m-2" (click)="navigateToMain()">Zurück</button>
+  <button matButton="elevated" class="m-2" (click)="navigateToMain()" aria-label="Startseite">
+    Startseite
+  </button>
 }
