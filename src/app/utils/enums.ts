@@ -8,3 +8,8 @@ export enum EpisodeModeEnum {
   Dialog = 'dialog',
   Inline = 'inline',
 }
+
+export enum LinkListTypeEnum {
+  Article = 'article',
+  YouTube = 'youtube',
+}

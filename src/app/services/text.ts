@@ -1,12 +1,14 @@
 import { Service, signal } from '@angular/core';
 
-const LIST_ITEM_LINK_REGEX = /^(\s*-\s*)(.+?):\s*(https?:\/\/\S+)\s*$/;
+const LIST_ITEM_LINK_REGEX_ARTICLE = /^(\s*-\s*)(.+?):\s*(https?:\/\/\S+?)(?:\s+\([^)]*\))?\s*$/;
+const LIST_ITEM_LINK_REGEX_YOUTUBE = /(\bhttps?:\/\/\S+)\s+\([^)]*\)(\s*)$/;
+const CHAPTER_LINE_REGEX = /^\s*-\s*(\d+:\d{2}(?::\d{2})?)\s+(.+?)\s*$/;
 
 @Service()
 export class TextService {
   public readonly copied = signal(false);
 
-  public formatLinkList(text: string): string {
+  public formatLinkListArticle(text: string): string {
     const raw = text;
     if (!raw.trim()) return '';
 
@@ -16,8 +18,17 @@ export class TextService {
       .join('\n');
   }
 
+  public formatLinkListYouTube(text: string): string {
+    if (!text.trim()) return '';
+
+    return text
+      .split(/\r?\n/)
+      .map((line) => line.replace(LIST_ITEM_LINK_REGEX_YOUTUBE, '$1$2'))
+      .join('\n');
+  }
+
   public formatLinkLine(text: string): string {
-    const match = text.match(LIST_ITEM_LINK_REGEX);
+    const match = text.match(LIST_ITEM_LINK_REGEX_ARTICLE);
     if (!match) return text;
 
     // Destructuring statt match[1], match[2], match[3]
@@ -36,11 +47,8 @@ export class TextService {
       .join('\n\n');
   }
 
-  public formatChapters(text: string): string {
-    const lines = text
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 0);
+  public formatChaptersForArticle(text: string): string {
+    const lines = this.splitLines(text);
 
     if (lines.length === 0) {
       return '';
@@ -49,10 +57,35 @@ export class TextService {
     return lines.map((line) => (line.startsWith('-') ? line : `- ${line}`)).join('\n');
   }
 
+  public formatChaptersForPodcast(text: string): string {
+    const lines = this.splitLines(text);
+
+    if (lines.length === 0) return '';
+
+    return (
+      lines
+        .map((line) => {
+          const match = line.match(CHAPTER_LINE_REGEX);
+          if (!match) return line;
+
+          const [, timestamp, description] = match;
+          return `(${timestamp}) ${description}`;
+        })
+        .join('<br>\n') + '<br>'
+    );
+  }
+
   public onCopied(success: boolean): void {
     if (!success) return;
 
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), 2000);
+  }
+
+  private splitLines(text: string): string[] {
+    return text
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
   }
 }
