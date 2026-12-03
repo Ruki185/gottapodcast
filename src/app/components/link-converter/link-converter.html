@@ -36,7 +36,18 @@
         <div
           class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-dark text-light"
         >
-          <span class="fw-medium text-light-emphasis small">Fertiges HTML</span>
+          <span class="fw-medium text-light-emphasis small">Output</span>
+
+          <div class="d-flex align-items-center gap-2">
+            <mat-button-toggle-group
+              [value]="linkListType()"
+              (change)="linkListType.set($event.value)"
+              aria-label="Linklisten-Format"
+            >
+              <mat-button-toggle [value]="linkListTypeEnum.Article">Artikel</mat-button-toggle>
+              <mat-button-toggle [value]="linkListTypeEnum.YouTube">YouTube</mat-button-toggle>
+            </mat-button-toggle-group>
+          </div>
 
           <button
             mat-flat-button

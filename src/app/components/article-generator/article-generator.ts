@@ -52,8 +52,8 @@ export class ArticleGeneratorComponent {
     const yt = this.youtubeLink().trim() || 'https://youtube.com';
 
     const descHtml = this.textService.formatDescription(this.description());
-    const chaptersHtml = this.textService.formatChapters(this.rawChapters());
-    const linksHtml = this.textService.formatLinkList(this.linkList());
+    const chaptersHtml = this.textService.formatChaptersForArticle(this.rawChapters());
+    const linksHtml = this.textService.formatLinkListArticle(this.linkList());
 
     return `Die ${ep}. Folge des SpinDash-Podcasts mit ${hostList}: Der Gotta Pod Cast!<!--more-->
 
