@@ -9,31 +9,11 @@ export class TextService {
   public readonly copied = signal(false);
 
   public formatLinkListArticle(text: string): string {
-    const raw = text;
-    if (!raw.trim()) return '';
-
-    return raw
-      .split(/\r?\n/)
-      .map((line) => this.formatLinkLine(line))
-      .join('\n');
+    return this.formatLines(text, (line) => this.formatLinkLine(line));
   }
 
   public formatLinkListYouTube(text: string): string {
-    if (!text.trim()) return '';
-
-    return text
-      .split(/\r?\n/)
-      .map((line) => line.replace(LIST_ITEM_LINK_REGEX_YOUTUBE, '$1$2'))
-      .join('\n');
-  }
-
-  public formatLinkLine(text: string): string {
-    const match = text.match(LIST_ITEM_LINK_REGEX_ARTICLE);
-    if (!match) return text;
-
-    // Destructuring statt match[1], match[2], match[3]
-    const [, prefix, rawLinkText, rawUrl] = match;
-    return `${prefix}<a target="_blank" rel="noopener noreferrer" href="${rawUrl.trim()}">${rawLinkText.trim()}</a>`;
+    return this.formatLines(text, (line) => line.replace(LIST_ITEM_LINK_REGEX_YOUTUBE, '$1$2'));
   }
 
   public formatDescription(text: string): string {
@@ -84,8 +64,23 @@ export class TextService {
 
   private splitLines(text: string): string[] {
     return text
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 0);
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+
+  private formatLines(text: string, formatLine: (line: string) => string): string {
+    if (!text.trim()) return '';
+
+    return text.split(/\r?\n/).map(formatLine).join('\n');
+  }
+
+  private formatLinkLine(text: string): string {
+    const match = text.match(LIST_ITEM_LINK_REGEX_ARTICLE);
+    if (!match) return text;
+
+    // Destructuring statt match[1], match[2], match[3]
+    const [, prefix, rawLinkText, rawUrl] = match;
+    return `${prefix}<a target="_blank" rel="noopener noreferrer" href="${rawUrl.trim()}">${rawLinkText.trim()}</a>`;
   }
 }
