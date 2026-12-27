@@ -10,7 +10,8 @@ export const appConfig: ApplicationConfig = {
     provideHighlightOptions({
       coreLibraryLoader: () => import('highlight.js/lib/core'),
       languages: {
-        xml: () => import('highlight.js/lib/languages/xml'), // Deckt HTML und XML ab
+        xml: () => import('highlight.js/lib/languages/xml'),
+        json: () => import('highlight.js/lib/languages/json'),
       },
     }),
   ],

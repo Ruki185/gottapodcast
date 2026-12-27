@@ -1,7 +1,7 @@
 <div class="container mt-4">
   <div class="row g-4 align-items-stretch">
     <!-- TEXT INPUT -->
-    <div class="col-12 col-lg-4">
+    <div class="col-12 col-lg-6">
       <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
         <div
           class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-body-tertiary"
@@ -31,71 +31,74 @@
     </div>
 
     <!-- CODE OUTPUT -->
-    <div class="col-12 col-lg-4">
+    <div class="col-12 col-lg-6">
       <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
         <div
           class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-dark text-light"
         >
           <span class="fw-medium text-light-emphasis small">Output</span>
-          <button
-            mat-flat-button
-            [color]="copied() ? 'accent' : 'primary'"
-            [disabled]="!outputText()"
-            aria-label="Kopieren"
-            [cdkCopyToClipboard]="outputText()"
-            (cdkCopyToClipboardCopied)="onCopied($event)"
-          >
-            <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
-            {{ copied() ? 'Kopiert!' : 'Kopieren' }}
-          </button>
-        </div>
 
-        <mat-card-content
-          class="p-0 flex-grow-1 overflow-auto custom-editor-height"
-          style="background-color: #282c34"
-        >
-          @if (outputText()) {
-            <pre
-              class="m-0"
-            ><code [highlight]="outputText()" language="html" class="p-3 font-monospace small"></code></pre>
+          <mat-button-toggle-group
+            [value]="outputType()"
+            (change)="outputType.set($event.value)"
+            aria-label="Ausgabeformat"
+          >
+            <mat-button-toggle value="description">Beschreibung</mat-button-toggle>
+            <mat-button-toggle value="json">JSON</mat-button-toggle>
+          </mat-button-toggle-group>
+
+          @if (outputType() === 'description') {
+            <button
+              mat-flat-button
+              class="output-action-button"
+              [color]="copied() ? 'accent' : 'primary'"
+              [disabled]="!outputText()"
+              aria-label="Kopieren"
+              [cdkCopyToClipboard]="outputText()"
+              (cdkCopyToClipboardCopied)="onCopied($event)"
+            >
+              <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+              {{ copied() ? 'Kopiert!' : 'Kopieren' }}
+            </button>
           } @else {
-            <div class="p-3 text-secondary fst-italic small">
-              Output für Podcast-Beschreibung erscheint nach Eingabe...
-            </div>
+            <button
+              mat-flat-button
+              class="output-action-button"
+              color="primary"
+              [disabled]="!outputJson()"
+              aria-label="JSON herunterladen"
+              (click)="downloadJson()"
+            >
+              <mat-icon>download</mat-icon>
+              JSON laden
+            </button>
           }
-        </mat-card-content>
-      </mat-card>
-    </div>
-
-    <!-- PODCAST CHAPTERS JSON OUTPUT -->
-    <div class="col-12 col-lg-4">
-      <mat-card appearance="outlined" class="h-100 d-flex flex-column overflow-hidden">
-        <div
-          class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom bg-dark text-light"
-        >
-          <span class="fw-medium text-light-emphasis small">Podcast Chapters JSON</span>
-          <button
-            mat-flat-button
-            color="primary"
-            [disabled]="!outputJson()"
-            aria-label="JSON herunterladen"
-            (click)="downloadJson()"
-          >
-            <mat-icon>download</mat-icon>
-            JSON herunterladen
-          </button>
         </div>
 
         <mat-card-content
           class="p-0 flex-grow-1 overflow-auto custom-editor-height"
           style="background-color: #282c34"
         >
-          @if (outputJson()) {
-            <pre class="m-0"><code class="p-3 font-monospace small">{{ outputJson() }}</code></pre>
+          @if (outputType() === 'description') {
+            @if (outputText()) {
+              <pre
+                class="m-0"
+              ><code [highlight]="outputText()" language="html" class="p-3 font-monospace small"></code></pre>
+            } @else {
+              <div class="p-3 text-secondary fst-italic small">
+                Output für Hoster-Beschreibungsfeld erscheint nach Eingabe...
+              </div>
+            }
           } @else {
-            <div class="p-3 text-secondary fst-italic small">
-              JSON-Ausgabe erscheint nach Eingabe von Timestamps...
-            </div>
+            @if (outputJson()) {
+              <pre
+                class="m-0 p-3"
+              ><code class="font-monospace small" [highlight]="outputJson()" language="json"></code></pre>
+            } @else {
+              <div class="p-3 text-secondary fst-italic small">
+                JSON-Ausgabe nach Podcast Chapters Standard erscheint nach Eingabe von Timestamps...
+              </div>
+            }
           }
         </mat-card-content>
       </mat-card>
