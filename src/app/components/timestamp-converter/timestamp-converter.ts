@@ -36,6 +36,22 @@ export class TimestampConverterComponent {
     this.textService.formatChaptersForPodcast(this.inputText()),
   );
 
+  protected readonly outputJson = computed(() =>
+    this.textService.formatChaptersForPodcastJson(this.inputText()),
+  );
+
+  public downloadJson(): void {
+    const json = this.outputJson();
+    if (!json) return;
+
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'podcast-chapters.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
   public onCopied(success: boolean): void {
     this.textService.onCopied(success);
   }

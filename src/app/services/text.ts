@@ -55,6 +55,26 @@ export class TextService {
     );
   }
 
+  public formatChaptersForPodcastJson(text: string): string {
+    const lines = this.splitLines(text);
+
+    if (lines.length === 0) return '';
+
+    const chapters = lines.flatMap((line) => {
+      const match = line.match(CHAPTER_LINE_REGEX);
+      if (!match) return [];
+
+      const [, timestamp, title] = match;
+      const startTime = timestamp
+        .split(':')
+        .reduce((seconds, part) => seconds * 60 + Number(part), 0);
+
+      return [{ startTime, title }];
+    });
+
+    return JSON.stringify({ version: '1.2.0', chapters }, null, 2);
+  }
+
   public onCopied(success: boolean): void {
     if (!success) return;
 
