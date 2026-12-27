@@ -23,8 +23,9 @@ export class RssService {
       });
     return years.sort((a, b) => b - a);
   });
-  public readonly averageDuration = computed(() => {
-    const durations = this.feedItems().flatMap((item) => {
+
+  private readonly durationsInSeconds = computed(() =>
+    this.feedItems().flatMap((item) => {
       const raw = item['itunes:duration']?.[0]?.trim();
       if (!raw) return [];
 
@@ -34,18 +35,26 @@ export class RssService {
       }
 
       return [parts.reduce((total: number, part: number) => total * 60 + part, 0)];
-    });
+    }),
+  );
+
+  public readonly averageDuration = computed(() => {
+    const durations = this.durationsInSeconds();
 
     if (durations.length === 0) return null;
 
     const average = Math.round(
-      durations.reduce((total, seconds) => total + seconds, 0) / durations.length,
+      durations.reduce((total: number, seconds: number) => total + seconds, 0) / durations.length,
     );
-    const hours = Math.floor(average / 3600);
-    const minutes = Math.floor((average % 3600) / 60);
-    const seconds = average % 60;
+    return this.formatDuration(average);
+  });
 
-    return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  public readonly maxDuration = computed(() => {
+    const durations = this.durationsInSeconds();
+
+    if (durations.length === 0) return null;
+
+    return this.formatDuration(Math.max(...durations));
   });
   private feedUrl: string = 'assets/gottapodcast.xml';
 
@@ -88,5 +97,13 @@ export class RssService {
         });
       });
     });
+  }
+
+  private formatDuration(totalSeconds: number): string {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    return `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   }
 }

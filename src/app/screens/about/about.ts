@@ -14,5 +14,6 @@ export class AboutComponent {
 
   protected readonly isLoading = this.loadingService.isLoading;
   protected readonly averageDuration = this.rssService.averageDuration;
+  protected readonly maxDuration = this.rssService.maxDuration;
   protected readonly generalData = this.rssService.generalData;
 }

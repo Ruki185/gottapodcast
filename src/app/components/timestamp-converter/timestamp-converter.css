@@ -1,0 +1,5 @@
+.output-action-button {
+  width: 140px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}

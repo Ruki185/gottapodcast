@@ -31,6 +31,7 @@ export class TimestampConverterComponent {
 
   protected readonly inputText = signal<string>('');
   protected readonly copied = this.textService.copied;
+  protected readonly outputType = signal<'description' | 'json'>('description');
 
   protected readonly outputText = computed(() =>
     this.textService.formatChaptersForPodcast(this.inputText()),
